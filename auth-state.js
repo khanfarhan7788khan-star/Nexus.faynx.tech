@@ -1,11 +1,22 @@
 // ============================================================
-// NEXUS — Shared auth-state UI (runs on every page that includes it)
+// NEXUS — Shared auth-state UI
+// Runs on every NON-auth page that includes it.
+// Shows user menu in navbar when signed in.
 // ============================================================
-// Watches Firebase auth state and swaps the navbar's
-// "Sign in / Start free trial" buttons for a user menu when logged in.
 
 import { auth, logOut, onAuthStateChanged, getUserProfile } from "./firebase-config.js";
 
+// ── Safety: never run on auth pages ─────────────────────────
+// login.html and signup.html handle their own auth logic.
+// If this script fires there, it would cause a redirect loop.
+const currentPage = window.location.pathname.split("/").pop() || "index.html";
+const AUTH_PAGES  = ["login.html", "signup.html"];
+if (AUTH_PAGES.includes(currentPage)) {
+  // Do nothing on auth pages — auth-login.js / auth-signup.js handle everything
+  throw new Error("auth-state.js should not run on auth pages.");
+}
+
+// ── Helpers ──────────────────────────────────────────────────
 function initials(nameOrEmail) {
   if (!nameOrEmail) return "?";
   const parts = nameOrEmail.trim().split(" ");
@@ -16,43 +27,45 @@ function initials(nameOrEmail) {
 function renderLoggedIn(user) {
   const navRight = document.querySelector(".nav-right");
   if (!navRight) return;
+  if (document.getElementById("userMenu")) return; // already rendered
 
-  // Avoid duplicate render
-  if (document.getElementById("userMenu")) return;
+  // Remove sign-in / sign-up buttons
+  navRight.querySelector('a[href="login.html"]')?.remove();
+  navRight.querySelector('a[href="signup.html"]')?.remove();
 
-  const signInBtn = navRight.querySelector('a[href="login.html"]');
-  const trialBtn  = navRight.querySelector('a[href="signup.html"]');
-  signInBtn?.remove();
-  trialBtn?.remove();
-
-  const name  = user.displayName || user.email;
-  const wrap  = document.createElement("div");
+  const name = user.displayName || user.email;
+  const wrap = document.createElement("div");
   wrap.className = "user-menu";
   wrap.id = "userMenu";
   wrap.innerHTML = `
-    <button class="user-chip" id="userChipBtn">
+    <button class="user-chip" id="userChipBtn" aria-label="User menu" aria-expanded="false">
       <span class="user-chip-avatar">${initials(name)}</span>
       <span class="user-chip-name">${user.displayName || user.email.split("@")[0]}</span>
     </button>
-    <div class="user-dropdown" id="userDropdown">
+    <div class="user-dropdown" id="userDropdown" role="menu">
       <div class="user-dropdown-email">${user.email}</div>
-      <a class="user-dropdown-item" href="#">Dashboard</a>
-      <a class="user-dropdown-item" href="#">Account settings</a>
-      <button class="user-dropdown-item danger" id="signOutBtn" style="width:100%">Sign out</button>
+      <a class="user-dropdown-item" href="builder.html" role="menuitem">🪄 AI Builder</a>
+      <a class="user-dropdown-item" href="#" role="menuitem">Account settings</a>
+      <button class="user-dropdown-item danger" id="signOutBtn" role="menuitem">Sign out</button>
     </div>
   `;
-  // Insert before hamburger so mobile layout stays sane
+
   const hamburger = navRight.querySelector(".hamburger");
-  navRight.insertBefore(wrap, hamburger);
+  navRight.insertBefore(wrap, hamburger || null);
 
   const chipBtn  = document.getElementById("userChipBtn");
   const dropdown = document.getElementById("userDropdown");
 
   chipBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    dropdown.classList.toggle("open");
+    const open = dropdown.classList.toggle("open");
+    chipBtn.setAttribute("aria-expanded", open);
   });
-  document.addEventListener("click", () => dropdown.classList.remove("open"));
+
+  document.addEventListener("click", () => {
+    dropdown.classList.remove("open");
+    chipBtn.setAttribute("aria-expanded", "false");
+  });
 
   document.getElementById("signOutBtn").addEventListener("click", async () => {
     await logOut();
@@ -61,34 +74,39 @@ function renderLoggedIn(user) {
 }
 
 function renderLoggedOut() {
-  // If a user menu was previously rendered (e.g. SPA-like nav), remove it
-  // and restore the original buttons. On a static multi-page site this is
-  // mostly a no-op since each page load starts fresh from HTML.
   document.getElementById("userMenu")?.remove();
 }
 
+// ── Auth state listener ───────────────────────────────────────
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     renderLoggedIn(user);
 
-    // Optional: fetch Firestore profile (plan, etc.) for use elsewhere on the page
+    // Load Firestore profile for use by other scripts on the page
     try {
       const profile = await getUserProfile(user.uid);
       if (profile) {
-        document.dispatchEvent(new CustomEvent("nexus:profile-loaded", { detail: profile }));
+        document.dispatchEvent(
+          new CustomEvent("nexus:profile-loaded", { detail: profile })
+        );
       }
     } catch (err) {
       console.warn("Could not load user profile:", err);
     }
 
-    // Welcome toast after signup/login redirect
+    // Show welcome toast after redirect from login/signup
     const params = new URLSearchParams(window.location.search);
-    if (params.get("welcome") === "1" && typeof window.showToast === "function") {
-      window.showToast(`👋 Welcome, ${user.displayName || user.email.split("@")[0]}!`);
+    if (params.get("welcome") === "1") {
+      const firstName = user.displayName?.split(" ")[0] || user.email.split("@")[0];
+      if (typeof window.showToast === "function") {
+        window.showToast(`👋 Welcome back, ${firstName}!`);
+      }
+      // Clean the URL so the toast doesn't re-appear on refresh
       params.delete("welcome");
       const cleanUrl = window.location.pathname + (params.toString() ? `?${params}` : "");
       window.history.replaceState({}, "", cleanUrl);
     }
+
   } else {
     renderLoggedOut();
   }
