@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// ============================================================
+// NEXUS — Firestore Security Rules
+// ============================================================
+// Deploy via Firebase Console → Firestore Database → Rules,
+// or with the Firebase CLI: `firebase deploy --only firestore:rules`
+// (requires a firebase.json that points to this file).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // /users/{uid} — each user can only read/write their OWN profile doc.
+    // No one (including other authenticated users) can read someone
+    // else's profile, and no client can create a profile for another uid.
+    match /users/{userId} {
+      allow read:   if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == userId;
+      allow update: if request.auth != null
+                    && request.auth.uid == userId
+                    // Prevent users from upgrading their own plan client-side.
+                    // Plan changes should happen via a trusted backend/Cloud
+                    // Function (e.g. after a successful Stripe payment).
+                    && request.resource.data.plan == resource.data.plan;
+      allow delete: if false; // disable client-side account data deletion
+    }
+
+    // /generations/{docId} — stores each AI-generated website a user creates.
+    // Users can create their own records and read only their own.
+    // Writes always set uid from the authenticated user — no spoofing.
+    match /generations/{docId} {
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid;
+      allow read:   if request.auth != null
+                    && resource.data.uid == request.auth.uid;
+      allow update, delete: if false; // generations are immutable from the client
+    }
+
+    // /generationLimits/{uid_date} — written ONLY by the server (Firebase
+    // Admin SDK in /api/generate-site.js bypasses these rules entirely).
+    // Clients can read their own quota for display purposes, never write it
+    // — this is what prevents someone from resetting their own limit.
+    match /generationLimits/{docId} {
+      allow read: if request.auth != null
+                  && docId.matches(request.auth.uid + '_.*');
+      allow write: if false;
+    }
+
+    // Deny everything else by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

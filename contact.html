@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Get in touch with the Nexus team — sales, support, partnerships, or press inquiries.">
+<title>Contact — Nexus AI Workflow Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <span class="logo-name">Nexus</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="builder.html" class="nav-link">AI Builder</a>
+      <a href="features.html" class="nav-link">Features</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="btn-ghost">Sign in</a>
+      <a href="signup.html" class="btn-primary">Start free trial</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero" style="padding-bottom:0;border-bottom:none">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="badge" style="margin:0 auto 20px">💬 We reply within 24 hours</div>
+    <h1>Let's talk</h1>
+    <p>Questions about Nexus, enterprise pricing, or just want to say hi? We'd love to hear from you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <h2>Get in touch</h2>
+        <p>Whether you're evaluating Nexus for your team, need technical support, or want to explore a partnership — pick the channel that fits best.</p>
+        <div class="contact-methods">
+          <div class="contact-method">
+            <div class="cm-icon">💼</div>
+            <div>
+              <div class="cm-title">Sales</div>
+              <div class="cm-val">sales@nexus.io</div>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="cm-icon">🛠️</div>
+            <div>
+              <div class="cm-title">Support</div>
+              <div class="cm-val">support@nexus.io · 4h response on Pro</div>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="cm-icon">🏢</div>
+            <div>
+              <div class="cm-title">Enterprise</div>
+              <div class="cm-val">enterprise@nexus.io</div>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="cm-icon">📰</div>
+            <div>
+              <div class="cm-title">Press</div>
+              <div class="cm-val">press@nexus.io</div>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="cm-icon">📍</div>
+            <div>
+              <div class="cm-title">Headquarters</div>
+              <div class="cm-val">548 Market St, San Francisco, CA 94104</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card reveal" style="--delay:.1s">
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First name</label>
+              <input type="text" id="firstName" placeholder="Jane" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last name</label>
+              <input type="text" id="lastName" placeholder="Doe" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="workEmail">Work email</label>
+            <input type="email" id="workEmail" placeholder="jane@company.com" required>
+          </div>
+          <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company" placeholder="Acme Inc.">
+          </div>
+          <div class="form-group">
+            <label for="topic">What can we help with?</label>
+            <select id="topic" required>
+              <option value="">Select a topic</option>
+              <option>Sales inquiry</option>
+              <option>Technical support</option>
+              <option>Enterprise / custom pricing</option>
+              <option>Partnership</option>
+              <option>Press / media</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us a bit about what you're looking for..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">Send message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP / OFFICES -->
+<section class="section" style="background:var(--bg-2);border-top:1px solid var(--border)">
+  <div class="section-inner">
+    <div class="section-header reveal" style="text-align:center">
+      <div class="section-label">Offices</div>
+      <h2 class="section-title">Where we work from</h2>
+      <p class="section-sub" style="margin:0 auto">We're a remote-first company with hubs in three cities.</p>
+    </div>
+    <div class="offices-grid">
+      <div class="office-card reveal">
+        <h3>🇺🇸 San Francisco</h3>
+        <p>548 Market St, Suite 200<br>San Francisco, CA 94104</p>
+      </div>
+      <div class="office-card reveal" style="--delay:.1s">
+        <h3>🇬🇧 London</h3>
+        <p>14 Bonhill Street<br>London EC2A 4BX</p>
+      </div>
+      <div class="office-card reveal" style="--delay:.2s">
+        <h3>🇸🇬 Singapore</h3>
+        <p>71 Robinson Road, #14-01<br>Singapore 068895</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:12px;display:inline-flex">
+          <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <span class="logo-name">Nexus</span>
+        </a>
+        <p>Intelligent workflow automation for teams that move fast and break nothing.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-link" aria-label="GitHub">⌥</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="#">Docs</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Nexus Technologies, Inc. All rights reserved.</p>
+      <p class="footer-badges"><span class="footer-badge">SOC 2</span><span class="footer-badge">GDPR</span><span class="footer-badge">HIPAA</span></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.offices-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; margin-top:48px; }
+.office-card { background:var(--bg-3); border:1px solid var(--border); border-radius:var(--r-lg); padding:24px; transition:all .25s; }
+.office-card:hover { border-color:var(--border-b); }
+.office-card h3 { font-size:16px; font-weight:600; margin-bottom:10px; }
+.office-card p { font-size:14px; color:var(--text-3); line-height:1.6; }
+</style>
+
+<script src="main.js"></script>
+<script type="module" src="auth-state.js"></script>
+</body>
+</html>

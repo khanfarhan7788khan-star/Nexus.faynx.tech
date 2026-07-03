@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore all Nexus features — visual workflow builder, AI agents, 600+ integrations, real-time observability, and enterprise security.">
+<title>Features — Nexus AI Workflow Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <span class="logo-name">Nexus</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="builder.html" class="nav-link">AI Builder</a>
+      <a href="features.html" class="nav-link active">Features</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="btn-ghost">Sign in</a>
+      <a href="signup.html" class="btn-primary">Start free trial</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb" style="justify-content:center">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>Features</span>
+    </div>
+    <div class="badge" style="margin:0 auto 20px">⚡ Built for scale</div>
+    <h1>Every feature you need.<br><span class="grad">Nothing you don't.</span></h1>
+    <p>Nexus is purpose-built for teams that take automation seriously. Here's everything under the hood.</p>
+  </div>
+</section>
+
+<!-- FEATURE: WORKFLOW BUILDER -->
+<section class="section">
+  <div class="section-inner">
+    <div class="feature-showcase">
+      <div class="fs-text reveal">
+        <div class="section-label">Visual Builder</div>
+        <h2 class="section-title">Design workflows visually.<br>Deploy with one click.</h2>
+        <p class="section-sub">Our drag-and-drop canvas lets you build complex automations with branches, loops, filters, and error handlers — no code required. What used to take engineers days now takes anyone minutes.</p>
+        <ul class="feature-bullets">
+          <li><span class="bullet-check">✓</span> Drag-and-drop node canvas with infinite zoom/pan</li>
+          <li><span class="bullet-check">✓</span> Branch logic: if/else, switch, and parallel paths</li>
+          <li><span class="bullet-check">✓</span> Loop over arrays, paginate APIs, batch records</li>
+          <li><span class="bullet-check">✓</span> Live data preview at every node during testing</li>
+          <li><span class="bullet-check">✓</span> One-click publish to staging or production</li>
+          <li><span class="bullet-check">✓</span> Keyboard shortcuts for power users</li>
+        </ul>
+      </div>
+      <div class="fs-visual reveal" style="--delay:.15s">
+        <div class="mock-builder">
+          <div class="mock-toolbar">
+            <div class="mock-dot red"></div>
+            <div class="mock-dot yellow"></div>
+            <div class="mock-dot green"></div>
+            <span style="font-size:12px;color:var(--text-3);margin-left:12px;font-family:var(--mono)">workflow-editor</span>
+          </div>
+          <div class="mock-canvas">
+            <div class="mock-node trigger">
+              <span class="mni">📨</span>
+              <div>
+                <div class="mn-title">Trigger</div>
+                <div class="mn-sub">New Salesforce Lead</div>
+              </div>
+            </div>
+            <div class="mock-arrow">↓</div>
+            <div class="mock-node ai">
+              <span class="mni">🤖</span>
+              <div>
+                <div class="mn-title">AI Node</div>
+                <div class="mn-sub">Score &amp; qualify lead</div>
+              </div>
+            </div>
+            <div class="mock-arrow">↓</div>
+            <div class="mock-branch">
+              <div class="mock-node branch-yes">
+                <span class="mni">✅</span>
+                <div><div class="mn-title">Score ≥ 70</div><div class="mn-sub">Send intro email</div></div>
+              </div>
+              <div class="branch-sep">or</div>
+              <div class="mock-node branch-no">
+                <span class="mni">🗂</span>
+                <div><div class="mn-title">Score &lt; 70</div><div class="mn-sub">Add to nurture</div></div>
+              </div>
+            </div>
+            <div class="mock-arrow">↓</div>
+            <div class="mock-node success">
+              <span class="mni">💬</span>
+              <div>
+                <div class="mn-title">Action</div>
+                <div class="mn-sub">Notify Slack #sales</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE: AI AGENTS -->
+<section class="section" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="section-inner">
+    <div class="feature-showcase reverse">
+      <div class="fs-visual reveal">
+        <div class="mock-builder">
+          <div class="mock-toolbar">
+            <div class="mock-dot red"></div><div class="mock-dot yellow"></div><div class="mock-dot green"></div>
+            <span style="font-size:12px;color:var(--text-3);margin-left:12px;font-family:var(--mono)">ai-node-config</span>
+          </div>
+          <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+            <div class="ai-config-row">
+              <label style="font-size:12px;color:var(--text-3);margin-bottom:5px;display:block">Model</label>
+              <div class="ai-config-val">Claude 3.5 Sonnet</div>
+            </div>
+            <div class="ai-config-row">
+              <label style="font-size:12px;color:var(--text-3);margin-bottom:5px;display:block">System prompt</label>
+              <div class="ai-config-val mono" style="font-family:var(--mono);font-size:12px;line-height:1.6;white-space:pre-wrap">You are a sales qualification agent. Given a lead's profile, score them 0–100 based on company size, industry, and intent signals. Return JSON: {score, reason, priority}</div>
+            </div>
+            <div class="ai-config-row">
+              <label style="font-size:12px;color:var(--text-3);margin-bottom:5px;display:block">Input variables</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <span class="var-chip">{{lead.name}}</span>
+                <span class="var-chip">{{lead.company}}</span>
+                <span class="var-chip">{{lead.industry}}</span>
+              </div>
+            </div>
+            <div class="ai-output-preview">
+              <div style="font-size:11px;color:var(--teal);font-weight:700;margin-bottom:8px;letter-spacing:.5px">OUTPUT PREVIEW</div>
+              <div style="font-family:var(--mono);font-size:12px;color:var(--text-2);line-height:1.7">
+                {<br>
+                &nbsp;&nbsp;"score": 82,<br>
+                &nbsp;&nbsp;"reason": "Mid-market SaaS, high intent",<br>
+                &nbsp;&nbsp;"priority": "high"<br>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fs-text reveal" style="--delay:.15s">
+        <div class="section-label">AI Agents</div>
+        <h2 class="section-title">Real AI reasoning,<br>inside your workflows.</h2>
+        <p class="section-sub">Drop in an AI node anywhere in your workflow. Connect to Claude, GPT-4o, Gemini, or your own models. Parse documents, write emails, classify data, make decisions.</p>
+        <ul class="feature-bullets">
+          <li><span class="bullet-check">✓</span> Supports Claude, GPT-4o, Gemini 1.5, Llama 3.1, Mistral</li>
+          <li><span class="bullet-check">✓</span> Use any OpenAI-compatible endpoint (custom fine-tunes)</li>
+          <li><span class="bullet-check">✓</span> Pass workflow data as variables into prompts</li>
+          <li><span class="bullet-check">✓</span> Extract structured JSON from AI responses automatically</li>
+          <li><span class="bullet-check">✓</span> Attach PDFs, images, and raw text as context</li>
+          <li><span class="bullet-check">✓</span> Track token usage and cost per execution</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE: OBSERVABILITY -->
+<section class="section">
+  <div class="section-inner">
+    <div class="feature-showcase">
+      <div class="fs-text reveal">
+        <div class="section-label">Observability</div>
+        <h2 class="section-title">Full visibility into<br>every execution.</h2>
+        <p class="section-sub">No more guessing why something failed. Every workflow run is traced step-by-step with input/output data, latency, errors, and a complete timeline you can replay and debug.</p>
+        <ul class="feature-bullets">
+          <li><span class="bullet-check">✓</span> Per-step execution trace with input &amp; output data</li>
+          <li><span class="bullet-check">✓</span> Latency waterfall chart per workflow run</li>
+          <li><span class="bullet-check">✓</span> Automatic error capture with stack traces</li>
+          <li><span class="bullet-check">✓</span> Searchable log explorer (90-day retention on Pro)</li>
+          <li><span class="bullet-check">✓</span> Alerting via Slack, email, or PagerDuty</li>
+          <li><span class="bullet-check">✓</span> Dead-letter queue for failed executions</li>
+        </ul>
+      </div>
+      <div class="fs-visual reveal" style="--delay:.15s">
+        <div class="mock-builder">
+          <div class="mock-toolbar">
+            <div class="mock-dot red"></div><div class="mock-dot yellow"></div><div class="mock-dot green"></div>
+            <span style="font-size:12px;color:var(--text-3);margin-left:12px;font-family:var(--mono)">execution-trace</span>
+          </div>
+          <div style="padding:16px;display:flex;flex-direction:column;gap:8px">
+            <div class="trace-row success-row">
+              <span class="trace-status done">✓</span>
+              <span class="trace-step">Trigger: New Lead</span>
+              <span class="trace-time">0ms</span>
+            </div>
+            <div class="trace-row success-row">
+              <span class="trace-status done">✓</span>
+              <span class="trace-step">AI: Score lead</span>
+              <span class="trace-time">312ms</span>
+            </div>
+            <div class="trace-row success-row">
+              <span class="trace-status done">✓</span>
+              <span class="trace-step">Branch: Score ≥ 70</span>
+              <span class="trace-time">1ms</span>
+            </div>
+            <div class="trace-row error-row">
+              <span class="trace-status err">✗</span>
+              <span class="trace-step">HTTP: SendGrid API</span>
+              <span class="trace-time">5040ms</span>
+            </div>
+            <div class="trace-error-detail">
+              <div style="font-size:11px;color:var(--pink);font-weight:700;margin-bottom:6px">ERROR · 429 Too Many Requests</div>
+              <div style="font-size:12px;color:var(--text-3);font-family:var(--mono)">Retry scheduled in 30s (attempt 1/3)</div>
+            </div>
+            <div class="trace-row">
+              <span class="trace-status wait">○</span>
+              <span class="trace-step" style="color:var(--text-3)">Action: Slack notify</span>
+              <span class="trace-time" style="color:var(--text-3)">–</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="section" style="background:var(--bg-2);border-top:1px solid var(--border)">
+  <div class="section-inner">
+    <div class="section-header reveal" style="text-align:center">
+      <div class="section-label">Integrations</div>
+      <h2 class="section-title">Connect everything in your stack</h2>
+      <p class="section-sub" style="margin:0 auto">600+ pre-built connectors. One universal HTTP node for everything else. If it has an API, Nexus can talk to it.</p>
+    </div>
+    <div class="integrations-grid">
+      <div class="integration-chip reveal"><span class="int-icon">🔵</span>Salesforce</div>
+      <div class="integration-chip reveal" style="--delay:.04s"><span class="int-icon">🟠</span>HubSpot</div>
+      <div class="integration-chip reveal" style="--delay:.08s"><span class="int-icon">💜</span>Slack</div>
+      <div class="integration-chip reveal" style="--delay:.12s"><span class="int-icon">⬛</span>GitHub</div>
+      <div class="integration-chip reveal" style="--delay:.16s"><span class="int-icon">🟣</span>Stripe</div>
+      <div class="integration-chip reveal" style="--delay:.2s"><span class="int-icon">🔴</span>Gmail</div>
+      <div class="integration-chip reveal" style="--delay:.24s"><span class="int-icon">🔷</span>PostgreSQL</div>
+      <div class="integration-chip reveal" style="--delay:.28s"><span class="int-icon">🟡</span>Jira</div>
+      <div class="integration-chip reveal" style="--delay:.32s"><span class="int-icon">🟢</span>Notion</div>
+      <div class="integration-chip reveal" style="--delay:.36s"><span class="int-icon">⚫</span>Linear</div>
+      <div class="integration-chip reveal" style="--delay:.4s"><span class="int-icon">🔸</span>AWS S3</div>
+      <div class="integration-chip reveal" style="--delay:.44s"><span class="int-icon">🔹</span>Google Sheets</div>
+      <div class="integration-chip reveal" style="--delay:.48s"><span class="int-icon">💛</span>Zendesk</div>
+      <div class="integration-chip reveal" style="--delay:.52s"><span class="int-icon">🔴</span>Twilio</div>
+      <div class="integration-chip reveal" style="--delay:.56s"><span class="int-icon">🟤</span>MongoDB</div>
+      <div class="integration-chip reveal" style="--delay:.6s"><span class="int-icon">⚡</span>SendGrid</div>
+      <div class="integration-chip reveal" style="--delay:.64s"><span class="int-icon">🌐</span>Webhooks</div>
+      <div class="integration-chip reveal" style="--delay:.68s"><span class="int-icon">🔌</span>REST API</div>
+      <div class="integration-chip reveal" style="--delay:.72s"><span class="int-icon">📡</span>GraphQL</div>
+      <div class="integration-chip reveal" style="--delay:.76s"><span class="int-icon">✨</span>+ 580 more</div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL FEATURES TABLE -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header reveal" style="text-align:center">
+      <div class="section-label">Full feature list</div>
+      <h2 class="section-title">Everything included</h2>
+    </div>
+    <div class="features-full-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon fi-purple">🎨</div>
+        <h3>Visual canvas</h3>
+        <p>Drag-and-drop workflow builder with infinite pan/zoom, node grouping, and real-time collaboration.</p>
+      </div>
+      <div class="feature-card reveal" style="--delay:.07s">
+        <div class="feature-icon fi-teal">🔁</div>
+        <h3>Retry &amp; error handling</h3>
+        <p>Exponential backoff, dead-letter queues, per-step error handlers, and custom retry policies.</p>
+      </div>
+      <div class="feature-card reveal" style="--delay:.14s">
+        <div class="feature-icon fi-pink">🔐</div>
+        <h3>Secrets vault</h3>
+        <p>Encrypted credential storage with automatic rotation. Works with AWS Secrets Manager, Vault, and more.</p>
+      </div>
+      <div class="feature-card reveal" style="--delay:.21s">
+        <div class="feature-icon fi-amber">🕐</div>
+        <h3>Cron &amp; scheduled triggers</h3>
+        <p>Run workflows on any schedule — every minute, daily, or complex cron expressions with timezone support.</p>
+      </div>
+      <div class="feature-card reveal" style="--delay:.28s">
+        <div class="feature-icon fi-purple">📂</div>
+        <h3>File processing</h3>
+        <p>Read and write CSV, JSON, XML, PDF. Trigger on file uploads to S3, GCS, or Dropbox. OCR support via AI nodes.</p>
+      </div>
+      <div class="feature-card reveal" style="--delay:.35s">
+        <div class="feature-icon fi-teal">🌿</div>
+        <h3>Git version control</h3>
+        <p>Every workflow change is a commit. Branch, PR, review, and merge your automations just like code.</p>
+      </div>
+      <div class="feature-card reveal" style="--delay:.42s">
+        <div class="feature-icon fi-pink">👥</div>
+        <h3>Team collaboration</h3>
+        <p>Role-based access: admin, editor, viewer. Comments on nodes, change history, and conflict resolution.</p>
+      </div>
+      <div class="feature-card reveal" style="--delay:.49s">
+        <div class="feature-icon fi-amber">📈</div>
+        <h3>Analytics dashboard</h3>
+        <p>Execution volume, success rate, latency P50/P95/P99, error breakdown, and cost tracking — all in real time.</p>
+      </div>
+      <div class="feature-card reveal" style="--delay:.56s">
+        <div class="feature-icon fi-purple">🌍</div>
+        <h3>Multi-region execution</h3>
+        <p>Run workflows from US, EU, or APAC regions for data residency compliance. No extra config needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="cta-content reveal">
+    <h2>See it in action.</h2>
+    <p>Start your free trial and build your first workflow in under 5 minutes.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="signup.html" class="btn-hero">Start free trial</a>
+      <a href="contact.html" class="btn-hero-outline">Talk to sales</a>
+    </div>
+    <p class="cta-fine" style="margin-top:16px">No credit card needed · 14-day Pro trial</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:12px;display:inline-flex">
+          <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <span class="logo-name">Nexus</span>
+        </a>
+        <p>Intelligent workflow automation for teams that move fast and break nothing.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-link" aria-label="GitHub">⌥</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="#">Integrations</a></li><li><a href="#">Changelog</a></li><li><a href="#">Roadmap</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="#">Documentation</a></li><li><a href="#">API reference</a></li><li><a href="#">Templates</a></li><li><a href="blog.html">Blog</a></li><li><a href="#">Status</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="#">Careers</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Security</a></li><li><a href="#">Partners</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of service</a></li><li><a href="#">Cookie policy</a></li><li><a href="#">GDPR</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Nexus Technologies, Inc. All rights reserved.</p>
+      <p class="footer-badges"><span class="footer-badge">SOC 2</span><span class="footer-badge">GDPR</span><span class="footer-badge">HIPAA</span><span class="footer-badge">ISO 27001</span></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.feature-showcase { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+.feature-showcase.reverse { }
+@media(max-width:900px){ .feature-showcase,.feature-showcase.reverse { grid-template-columns:1fr; } .feature-showcase.reverse .fs-visual { order:-1; } }
+.fs-text {}
+.feature-bullets { list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:24px; }
+.feature-bullets li { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:var(--text-2); line-height:1.6; }
+.bullet-check { color:var(--teal); font-weight:700; flex-shrink:0; margin-top:1px; }
+
+.mock-builder { background:var(--bg-3); border:1px solid var(--border-b); border-radius:var(--r-xl); overflow:hidden; }
+.mock-toolbar { display:flex; align-items:center; padding:12px 16px; border-bottom:1px solid var(--border); gap:6px; background:rgba(255,255,255,.02); }
+.mock-dot { width:10px; height:10px; border-radius:50%; }
+.mock-dot.red { background:#ff5f57; }
+.mock-dot.yellow { background:#febc2e; }
+.mock-dot.green { background:#28c840; }
+.mock-canvas { padding:20px; display:flex; flex-direction:column; align-items:center; gap:0; }
+.mock-node { display:flex; align-items:center; gap:10px; background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r); padding:12px 16px; width:100%; max-width:280px; transition:all .2s; }
+.mock-node.trigger { border-color:rgba(124,106,247,.4); background:rgba(124,106,247,.06); }
+.mock-node.ai { border-color:rgba(52,212,184,.3); background:rgba(52,212,184,.04); }
+.mock-node.success { border-color:rgba(52,212,184,.3); background:rgba(52,212,184,.04); }
+.mni { font-size:18px; flex-shrink:0; }
+.mn-title { font-size:12px; font-weight:700; color:var(--text); }
+.mn-sub { font-size:11px; color:var(--text-3); margin-top:2px; }
+.mock-arrow { color:var(--text-3); font-size:16px; padding:4px 0; }
+.mock-branch { display:flex; align-items:center; gap:12px; width:100%; justify-content:center; }
+.mock-branch .mock-node { max-width:140px; flex:1; }
+.mock-node.branch-yes { border-color:rgba(52,212,184,.3); }
+.mock-node.branch-no { border-color:rgba(240,98,146,.25); }
+.branch-sep { color:var(--text-3); font-size:12px; font-weight:600; }
+
+.ai-config-row { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r); padding:12px; }
+.ai-config-val { font-size:13px; color:var(--text-2); font-weight:500; }
+.ai-config-val.mono { color:var(--accent-2); }
+.var-chip { font-size:11px; font-weight:600; color:var(--teal); background:var(--teal-dim); border:1px solid rgba(52,212,184,.2); border-radius:6px; padding:3px 8px; font-family:var(--mono); }
+.ai-output-preview { background:rgba(52,212,184,.04); border:1px solid rgba(52,212,184,.15); border-radius:var(--r); padding:14px; }
+
+.trace-row { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border); }
+.trace-row:last-child { border-bottom:none; }
+.trace-status { width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; }
+.trace-status.done { background:rgba(52,212,184,.15); color:var(--teal); }
+.trace-status.err { background:rgba(240,98,146,.15); color:var(--pink); }
+.trace-status.wait { background:var(--bg-2); border:1px solid var(--border); color:var(--text-3); }
+.trace-step { font-size:13px; color:var(--text-2); flex:1; }
+.trace-time { font-size:12px; color:var(--text-3); font-family:var(--mono); }
+.success-row .trace-step { color:var(--text); }
+.error-row .trace-step { color:var(--pink); }
+.trace-error-detail { background:rgba(240,98,146,.05); border:1px solid rgba(240,98,146,.15); border-radius:var(--r); padding:12px; margin:4px 0 4px 32px; }
+</style>
+
+<script src="main.js"></script>
+<script type="module" src="auth-state.js"></script>
+</body>
+</html>

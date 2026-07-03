@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nexus blog — automation guides, product updates, and engineering deep-dives.">
+<title>Blog — Nexus AI Workflow Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <span class="logo-name">Nexus</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="builder.html" class="nav-link">AI Builder</a>
+      <a href="features.html" class="nav-link">Features</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+      <a href="blog.html" class="nav-link active">Blog</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="btn-ghost">Sign in</a>
+      <a href="signup.html" class="btn-primary">Start free trial</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="badge" style="margin:0 auto 20px">📝 Updated weekly</div>
+    <h1>The Nexus blog</h1>
+    <p>Automation guides, engineering deep-dives, and product updates from the team building Nexus.</p>
+  </div>
+</section>
+
+<!-- FILTER TAGS -->
+<section style="padding:40px 24px 0">
+  <div class="section-inner" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+    <button class="filter-chip active">All posts</button>
+    <button class="filter-chip">Product</button>
+    <button class="filter-chip">Engineering</button>
+    <button class="filter-chip">Guides</button>
+    <button class="filter-chip">Customer stories</button>
+  </div>
+</section>
+
+<!-- FEATURED POST -->
+<section class="section" style="padding-top:40px">
+  <div class="section-inner">
+    <a href="#" class="featured-post reveal">
+      <div class="fp-thumb">🚀</div>
+      <div class="fp-body">
+        <div class="blog-meta"><span class="blog-tag">Product</span><span class="blog-date">June 24, 2026</span></div>
+        <h2>Introducing Nexus 2.0: AI Agents are here</h2>
+        <p>Today we're launching the biggest update in Nexus history — native AI agent nodes that bring real reasoning into every workflow. Here's everything that's new, why we built it this way, and what it unlocks for your team.</p>
+        <div class="blog-footer">
+          <span class="blog-author">By Elena Chen, CEO</span>
+          <span class="blog-read">8 min read</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- BLOG GRID -->
+<section class="section" style="padding-top:0">
+  <div class="section-inner">
+    <div class="blog-grid">
+      <a href="#" class="blog-card reveal">
+        <div class="blog-thumb" style="background:rgba(124,106,247,.1)">⚡</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Guides</span><span class="blog-date">June 18, 2026</span></div>
+          <h3>5 workflow patterns every ops team should know</h3>
+          <p>From fan-out processing to saga patterns for distributed transactions — practical templates you can copy today.</p>
+          <div class="blog-footer">
+            <span class="blog-author">Tobias Nilsson</span>
+            <span class="blog-read">6 min read</span>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal" style="--delay:.05s">
+        <div class="blog-thumb" style="background:rgba(52,212,184,.08)">🔧</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Engineering</span><span class="blog-date">June 11, 2026</span></div>
+          <h3>How we built sub-3ms trigger latency at scale</h3>
+          <p>A deep dive into our event-driven architecture, from Kafka partition strategy to our custom execution scheduler.</p>
+          <div class="blog-footer">
+            <span class="blog-author">David Mensah</span>
+            <span class="blog-read">11 min read</span>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal" style="--delay:.1s">
+        <div class="blog-thumb" style="background:rgba(240,98,146,.08)">📊</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Customer stories</span><span class="blog-date">June 4, 2026</span></div>
+          <h3>How Flashflow cut incident response time by 80%</h3>
+          <p>A look at how a 6-person engineering team replaced a fragile internal tool with three Nexus workflows.</p>
+          <div class="blog-footer">
+            <span class="blog-author">Maya Okafor</span>
+            <span class="blog-read">5 min read</span>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal" style="--delay:.15s">
+        <div class="blog-thumb" style="background:rgba(245,166,35,.08)">🤖</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Guides</span><span class="blog-date">May 28, 2026</span></div>
+          <h3>Prompt engineering tips for AI workflow nodes</h3>
+          <p>How to structure system prompts so your AI nodes return reliable, structured output every time.</p>
+          <div class="blog-footer">
+            <span class="blog-author">Riya Patel</span>
+            <span class="blog-read">7 min read</span>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal" style="--delay:.2s">
+        <div class="blog-thumb" style="background:rgba(92,142,247,.08)">🔐</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Engineering</span><span class="blog-date">May 21, 2026</span></div>
+          <h3>Our path to SOC 2 Type II compliance</h3>
+          <p>What we learned auditing every workflow execution path, secrets handling, and access control system.</p>
+          <div class="blog-footer">
+            <span class="blog-author">Jonas Larsen</span>
+            <span class="blog-read">9 min read</span>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal" style="--delay:.25s">
+        <div class="blog-thumb" style="background:rgba(124,106,247,.1)">📦</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Product</span><span class="blog-date">May 14, 2026</span></div>
+          <h3>Git-backed workflows: branch, review, merge</h3>
+          <p>Treat your automations like code. Here's how our new version control system works under the hood.</p>
+          <div class="blog-footer">
+            <span class="blog-author">David Mensah</span>
+            <span class="blog-read">6 min read</span>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal" style="--delay:.3s">
+        <div class="blog-thumb" style="background:rgba(52,212,184,.08)">🌍</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Product</span><span class="blog-date">May 7, 2026</span></div>
+          <h3>Multi-region execution is now generally available</h3>
+          <p>Run workflows in US, EU, or APAC for data residency compliance — no config changes needed.</p>
+          <div class="blog-footer">
+            <span class="blog-author">Elena Chen</span>
+            <span class="blog-read">4 min read</span>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal" style="--delay:.35s">
+        <div class="blog-thumb" style="background:rgba(240,98,146,.08)">💡</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Guides</span><span class="blog-date">April 30, 2026</span></div>
+          <h3>Migrating from Zapier: a step-by-step guide</h3>
+          <p>Everything you need to know about our one-click Zapier importer and how to validate the migration.</p>
+          <div class="blog-footer">
+            <span class="blog-author">Maya Okafor</span>
+            <span class="blog-read">8 min read</span>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal" style="--delay:.4s">
+        <div class="blog-thumb" style="background:rgba(245,166,35,.08)">🎯</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Customer stories</span><span class="blog-date">April 23, 2026</span></div>
+          <h3>Starpath's AI lead scoring: a deep dive</h3>
+          <p>How one revenue team built a real-time lead qualification system that out-performs manual triage.</p>
+          <div class="blog-footer">
+            <span class="blog-author">Riya Patel</span>
+            <span class="blog-read">6 min read</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-cta reveal" style="margin-top:56px">
+      <button class="btn-outline btn-large" id="loadMoreBtn">Load more articles</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="cta-section" style="padding:90px 24px">
+  <div class="cta-bg"></div>
+  <div class="cta-content reveal">
+    <h2>Never miss a post</h2>
+    <p>Get automation guides and product updates delivered weekly. No spam, unsubscribe anytime.</p>
+    <form class="cta-form">
+      <input type="email" class="cta-input" placeholder="you@company.com" required>
+      <button type="submit" class="btn-hero">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:12px;display:inline-flex">
+          <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <span class="logo-name">Nexus</span>
+        </a>
+        <p>Intelligent workflow automation for teams that move fast and break nothing.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-link" aria-label="GitHub">⌥</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="#">Docs</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Nexus Technologies, Inc. All rights reserved.</p>
+      <p class="footer-badges"><span class="footer-badge">SOC 2</span><span class="footer-badge">GDPR</span><span class="footer-badge">HIPAA</span></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.filter-chip { background:var(--bg-2); border:1px solid var(--border); color:var(--text-2); font-size:13px; font-weight:500; padding:8px 18px; border-radius:100px; transition:all .2s; }
+.filter-chip:hover { color:var(--text); border-color:var(--border-b); }
+.filter-chip.active { background:var(--accent); border-color:var(--accent); color:white; }
+
+.featured-post { display:grid; grid-template-columns:1fr 1fr; gap:0; background:var(--bg-2); border:1px solid var(--border-b); border-radius:var(--r-xl); overflow:hidden; transition:all .3s; }
+.featured-post:hover { border-color:rgba(124,106,247,.35); transform:translateY(-3px); box-shadow:0 24px 60px rgba(0,0,0,.3); }
+.fp-thumb { background:linear-gradient(135deg, rgba(124,106,247,.18), rgba(52,212,184,.1)); display:flex; align-items:center; justify-content:center; font-size:72px; min-height:280px; }
+.fp-body { padding:40px; display:flex; flex-direction:column; justify-content:center; }
+.fp-body h2 { font-size:26px; font-weight:700; letter-spacing:-.6px; margin-bottom:14px; line-height:1.25; }
+.fp-body p { font-size:15px; color:var(--text-2); line-height:1.75; margin-bottom:20px; }
+@media(max-width:768px){ .featured-post{ grid-template-columns:1fr; } .fp-thumb{ min-height:160px; font-size:48px; } .fp-body{ padding:28px; } }
+</style>
+
+<script src="main.js"></script>
+<script type="module" src="auth-state.js"></script>
+<script>
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+  });
+});
+let loadCount = 0;
+document.getElementById('loadMoreBtn')?.addEventListener('click', function() {
+  loadCount++;
+  this.textContent = loadCount >= 2 ? 'No more articles' : 'Load more articles';
+  if (loadCount >= 2) this.disabled = true;
+});
+</script>
+</body>
+</html>

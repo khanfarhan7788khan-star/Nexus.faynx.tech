@@ -1,0 +1,13 @@
+{
+  "name": "nexus-website-builder",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nexus — AI website builder powered by Google Gemini",
+  "dependencies": {
+    "firebase-admin": "^12.6.0"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}

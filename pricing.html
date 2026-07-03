@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nexus pricing — Free, Pro at $79/month, and Enterprise. Simple, transparent pricing with no hidden fees.">
+<title>Pricing — Nexus AI Workflow Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <span class="logo-name">Nexus</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="builder.html" class="nav-link">AI Builder</a>
+      <a href="features.html" class="nav-link">Features</a>
+      <a href="pricing.html" class="nav-link active">Pricing</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="btn-ghost">Sign in</a>
+      <a href="signup.html" class="btn-primary">Start free trial</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="badge" style="margin:0 auto 20px">💳 No hidden fees, ever</div>
+    <h1>Pricing that <span class="grad">scales with you</span></h1>
+    <p>Start free. Upgrade when you're ready. Every plan includes our core AI generation engine — no surprise add-ons.</p>
+  </div>
+</section>
+
+<!-- BILLING TOGGLE -->
+<section class="section" style="padding-bottom:0">
+  <div class="section-inner">
+    <div class="toggle-row">
+      <span class="toggle-label active" id="monthlyLabel">Monthly</span>
+      <label class="toggle" aria-label="Toggle annual billing">
+        <input type="checkbox" id="billingToggle">
+        <span class="toggle-slider"></span>
+      </label>
+      <span class="toggle-label" id="annualLabel">Annual</span>
+      <span class="save-badge">Save 20%</span>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- FREE -->
+      <div class="pricing-card reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">
+          <span class="plan-amount" data-monthly="$0" data-annual="$0">$0</span>
+          <span class="plan-period">/month</span>
+        </div>
+        <p class="plan-desc">For trying out AI website generation. No credit card needed.</p>
+        <ul class="plan-features">
+          <li><div class="check">✓</div>10 generations / day</li>
+          <li><div class="check">✓</div>Live desktop/tablet/mobile preview</li>
+          <li><div class="check">✓</div>Download generated HTML</li>
+          <li><div class="check">✓</div>7-day generation history</li>
+          <li><div class="check">✓</div>Community support</li>
+          <li><div class="cross">✗</div><span style="color:var(--text-3)">Priority generation speed</span></li>
+          <li><div class="cross">✗</div><span style="color:var(--text-3)">Custom brand styling presets</span></li>
+          <li><div class="cross">✗</div><span style="color:var(--text-3)">One-click hosting/publish</span></li>
+        </ul>
+        <a href="signup.html" class="btn-plan btn-plan-outline">Get started free</a>
+      </div>
+
+      <!-- PRO -->
+      <div class="pricing-card popular reveal" style="--delay:.1s">
+        <div class="popular-badge">Most popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">
+          <span class="plan-amount" data-monthly="$29" data-annual="$23">$29</span>
+          <span class="plan-period">/month</span>
+        </div>
+        <p class="plan-desc">For freelancers and small businesses building real sites regularly.</p>
+        <ul class="plan-features">
+          <li><div class="check">✓</div>200 generations / month</li>
+          <li><div class="check">✓</div>Priority generation speed</li>
+          <li><div class="check">✓</div>Unlimited generation history</li>
+          <li><div class="check">✓</div>Custom brand styling presets</li>
+          <li><div class="check">✓</div>One-click hosting/publish</li>
+          <li><div class="check">✓</div>Custom domain connection</li>
+          <li><div class="check">✓</div>Priority email support (4h SLA)</li>
+          <li><div class="check">✓</div>Remove "Built with Nexus" badge</li>
+        </ul>
+        <a href="signup.html" class="btn-plan btn-plan-filled">Start 14-day trial</a>
+      </div>
+
+      <!-- BUSINESS -->
+      <div class="pricing-card reveal" style="--delay:.2s">
+        <div class="plan-name">Business</div>
+        <div class="plan-price">
+          <span class="plan-amount" style="font-size:38px;letter-spacing:-1px">Custom</span>
+        </div>
+        <p class="plan-desc">For agencies and teams generating sites at scale for clients.</p>
+        <ul class="plan-features">
+          <li><div class="check">✓</div>Everything in Pro</li>
+          <li><div class="check">✓</div>Unlimited generations</li>
+          <li><div class="check">✓</div>Multi-seat team workspace</li>
+          <li><div class="check">✓</div>White-label client delivery</li>
+          <li><div class="check">✓</div>SSO / SAML for your team</li>
+          <li><div class="check">✓</div>Dedicated customer success manager</li>
+          <li><div class="check">✓</div>API access for bulk generation</li>
+          <li><div class="check">✓</div>Custom SLA</li>
+        </ul>
+        <a href="contact.html" class="btn-plan btn-plan-outline">Talk to sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADDONS -->
+<section class="section" style="padding-top:48px">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">Add-ons</div>
+      <h2 class="section-title">Need more? Pay for what you use.</h2>
+    </div>
+    <div class="addons-grid">
+      <div class="addon-card reveal">
+        <div class="addon-icon">⚡</div>
+        <div class="addon-text">
+          <h3>Extra generations</h3>
+          <p>Beyond your plan's monthly limit. Billed at the end of the month.</p>
+        </div>
+        <div class="addon-price">$2 / 10 generations</div>
+      </div>
+      <div class="addon-card reveal" style="--delay:.1s">
+        <div class="addon-icon">🚀</div>
+        <div class="addon-text">
+          <h3>Priority generation queue</h3>
+          <p>Skip the line during peak hours for faster turnaround on every generation.</p>
+        </div>
+        <div class="addon-price">$9 / month</div>
+      </div>
+      <div class="addon-card reveal" style="--delay:.2s">
+        <div class="addon-icon">💾</div>
+        <div class="addon-text">
+          <h3>Extended generation history</h3>
+          <p>Keep every generated version beyond 90 days. Useful for agencies tracking client work.</p>
+        </div>
+        <div class="addon-price">$15 / month</div>
+      </div>
+      <div class="addon-card reveal" style="--delay:.3s">
+        <div class="addon-icon">🌐</div>
+        <div class="addon-text">
+          <h3>One-click publish &amp; hosting</h3>
+          <p>Skip the download step — publish generated sites directly to a Nexus subdomain or your own domain.</p>
+        </div>
+        <div class="addon-price">$5 / site / month</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- COMPARISON TABLE -->
+<section class="section" style="background:var(--bg-2);border-top:1px solid var(--border);padding-top:80px">
+  <div class="section-inner">
+    <div class="section-header reveal" style="text-align:center">
+      <div class="section-label">Compare plans</div>
+      <h2 class="section-title">Full feature comparison</h2>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="compare-table reveal">
+        <thead>
+          <tr>
+            <th style="width:40%">Feature</th>
+            <th>Starter</th>
+            <th style="color:var(--accent-2)">Pro</th>
+            <th>Business</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="section-row"><td colspan="4">Generation limits</td></tr>
+          <tr><td>Generations</td><td>10 / day</td><td>200 / month</td><td>Unlimited</td></tr>
+          <tr><td>Generation speed</td><td>Standard</td><td>Priority</td><td>Priority</td></tr>
+          <tr><td>Generation history</td><td>7 days</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Max prompt length</td><td>2,000 chars</td><td>4,000 chars</td><td>Custom</td></tr>
+
+          <tr class="section-row"><td colspan="4">Output &amp; publishing</td></tr>
+          <tr><td>Download HTML</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Live preview (desktop/tablet/mobile)</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>One-click hosting/publish</td><td>✗</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Custom domain connection</td><td>✗</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Remove "Built with Nexus" badge</td><td>✗</td><td>✓</td><td>✓</td></tr>
+          <tr><td>White-label client delivery</td><td>✗</td><td>✗</td><td>✓</td></tr>
+
+          <tr class="section-row"><td colspan="4">Customization</td></tr>
+          <tr><td>Custom brand styling presets</td><td>✗</td><td>✓</td><td>✓</td></tr>
+          <tr><td>API access for bulk generation</td><td>✗</td><td>✗</td><td>✓</td></tr>
+          <tr><td>Multi-seat team workspace</td><td>✗</td><td>✗</td><td>✓</td></tr>
+
+          <tr class="section-row"><td colspan="4">Security &amp; account</td></tr>
+          <tr><td>Firebase-secured account</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>SSO / SAML</td><td>✗</td><td>✗</td><td>✓</td></tr>
+          <tr><td>Audit logs</td><td>✗</td><td>30 days</td><td>Custom</td></tr>
+
+          <tr class="section-row"><td colspan="4">Support</td></tr>
+          <tr><td>Community forum</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Email support</td><td>✗</td><td>✓ (4h SLA)</td><td>✓ (1h SLA)</td></tr>
+          <tr><td>Dedicated CSM</td><td>✗</td><td>✗</td><td>✓</td></tr>
+          <tr><td>Custom SLA</td><td>✗</td><td>✗</td><td>✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-inner" style="max-width:720px">
+    <div class="section-header reveal">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Pricing questions answered</h2>
+    </div>
+    <div class="faq-list reveal" style="--delay:.1s">
+      <div class="faq-item">
+        <button class="faq-btn">How does generation counting work? <span class="faq-icon">⌄</span></button>
+        <div class="faq-body"><p>One generation equals one complete AI website build — from prompt submitted to HTML returned, regardless of how long the page is or how many sections it contains. If a generation fails due to a server error on our end, it does not count against your limit. You can see real-time usage in your dashboard.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn">Can I switch plans mid-month? <span class="faq-icon">⌄</span></button>
+        <div class="faq-body"><p>Yes — upgrades take effect immediately and you are billed a prorated amount for the remainder of the billing cycle. Downgrades take effect at the next renewal. There is no penalty or cancellation fee for switching plans at any time.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn">What happens when I hit my generation limit? <span class="faq-icon">⌄</span></button>
+        <div class="faq-body"><p>On Starter, the generate button is disabled once you hit 10 generations for the day, and resets at midnight UTC. On Pro, once your 200 monthly generations are used, you can purchase top-ups ($2 per 10 generations) or upgrade to Business for unlimited access.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn">Is there a free trial for Pro? <span class="faq-icon">⌄</span></button>
+        <div class="faq-body"><p>Yes. Every new account gets a 14-day Pro trial with no credit card required. You get full Pro features including priority generation, custom brand presets, one-click hosting, and custom domain connection. At the end of the trial you can subscribe to Pro or continue on the free Starter plan.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn">Who owns the generated websites? <span class="faq-icon">⌄</span></button>
+        <div class="faq-body"><p>You do, completely. Every site generated by Nexus belongs to you — the HTML is yours to download, host, sell, or modify however you like. We claim no ownership over generated output. You are also free to export your history and delete your account at any time.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn">Do you offer discounts for students or nonprofits? <span class="faq-icon">⌄</span></button>
+        <div class="faq-body"><p>Yes. We offer a 50% discount for verified students and a 75% discount for registered nonprofits. Email billing@nexus.io with proof of eligibility and we will apply the discount within one business day.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="cta-content reveal">
+    <h2>Ready to automate smarter?</h2>
+    <p>Start your free trial today — no credit card, no commitment.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="signup.html" class="btn-hero">Start for free</a>
+      <a href="contact.html" class="btn-hero-outline">Talk to sales</a>
+    </div>
+    <p class="cta-fine" style="margin-top:16px">14-day Pro trial · Cancel anytime · SOC 2 certified</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:12px;display:inline-flex">
+          <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <span class="logo-name">Nexus</span>
+        </a>
+        <p>Intelligent workflow automation for teams that move fast and break nothing.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-link" aria-label="GitHub">⌥</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="#">Integrations</a></li><li><a href="#">Changelog</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="#">Documentation</a></li><li><a href="#">API reference</a></li><li><a href="blog.html">Blog</a></li><li><a href="#">Status</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="#">Careers</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Security</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy policy</a></li><li><a href="#">Terms</a></li><li><a href="#">GDPR</a></li><li><a href="#">HIPAA</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Nexus Technologies, Inc. All rights reserved.</p>
+      <p class="footer-badges"><span class="footer-badge">SOC 2</span><span class="footer-badge">GDPR</span><span class="footer-badge">HIPAA</span><span class="footer-badge">ISO 27001</span></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.addons-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+.addon-card { display:flex; align-items:center; gap:16px; background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:20px 24px; transition:all .25s; }
+.addon-card:hover { border-color:var(--border-b); transform:translateY(-2px); }
+.addon-icon { font-size:24px; flex-shrink:0; }
+.addon-text { flex:1; }
+.addon-text h3 { font-size:15px; font-weight:600; margin-bottom:4px; }
+.addon-text p { font-size:13px; color:var(--text-3); line-height:1.5; }
+.addon-price { font-size:14px; font-weight:700; color:var(--accent-2); white-space:nowrap; }
+</style>
+
+<script src="main.js"></script>
+<script type="module" src="auth-state.js"></script>
+</body>
+</html>
