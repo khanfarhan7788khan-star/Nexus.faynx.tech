@@ -237,7 +237,7 @@ async function generate() {
   setLoading(true);
 
   try {
-    const idToken = await currentUser.getIdToken();
+   const idToken = await currentUser.getIdToken(true);
 
     const response = await fetch("/api/generate-site", {
       method: "POST",
@@ -248,13 +248,38 @@ async function generate() {
       body: JSON.stringify({ prompt }),
     });
 
-    const data = await response.json();
+   const text = await response.text();
+console.log(text);
 
-    if (!response.ok) {
-      throw new Error(data.error || "Generation failed. Please try again.");
+let data = {};
+
+if (text.trim()) {
+    try {
+        data = JSON.parse(text);
+    } catch (err) {
+        console.error("Invalid JSON:", text);
+        throw new Error("Server returned invalid JSON.");
     }
+}
 
-    renderPreview(data.html, prompt);
+if (!response.ok) {
+    console.error("Status:", response.status);
+console.error("Response:", data);
+
+throw new Error(
+  data.error ||
+  data.message ||
+  `Server Error (${response.status})`
+);
+}
+
+if (!data.html) {
+    throw new Error("Server did not return any HTML.");
+}
+
+renderPreview(data.html, prompt);
+generationsUsedToday++;
+updateQuotaDisplay();
     generationsUsedToday++;
     updateQuotaDisplay();
 

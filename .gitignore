@@ -1,1 +1,12 @@
-.vercel
+# Firebase Admin key
+serviceAccount.json
+
+# Local environment variables
+.env.local
+
+# Dependencies
+node_modules/
+
+# Vercel
+.vercel/
+.env*

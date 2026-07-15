@@ -1,12 +1,12 @@
 // ============================================================
-// NEXUS — /api/generate-site  (Gemini Edition)
+// NEXUS — /api/generate-site  (Groq Edition)
 // Vercel serverless function.
-// Receives a prompt → calls Google Gemini API → returns HTML.
+// Receives a prompt → calls Groq (Llama 3.3) → returns HTML.
 // ============================================================
 //
 // Required environment variables (Vercel Dashboard → Settings → Env Vars):
-//   GEMINI_API_KEY          = AIza...  (from aistudio.google.com)
-//   FIREBASE_SERVICE_ACCOUNT = { full service-account JSON as one line }
+//   GROQ_API_KEY              = gsk_...  (from console.groq.com)
+//   FIREBASE_SERVICE_ACCOUNT  = { full service-account JSON as one line }
 //
 // firebase-admin verifies the user's ID token and enforces the
 // daily generation limit via Firestore — the key never leaves the server.
@@ -14,7 +14,28 @@
 import { initializeApp, getApps, cert } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore, FieldValue } from "firebase-admin/firestore";
+import OpenAI from "openai";
 
+function initAdmin() {
+  if (getApps().length) return;
+
+  let raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+
+  if (!raw) {
+    throw new Error("FIREBASE_SERVICE_ACCOUNT env var is missing.");
+  }
+
+  // If Vercel stored it as a quoted JSON string, unwrap it.
+  if (raw.startsWith('"')) {
+    raw = JSON.parse(raw);
+  }
+
+  const serviceAccount = JSON.parse(raw);
+
+  initializeApp({
+    credential: cert(serviceAccount),
+  });
+}
 // ── limits ──────────────────────────────────────────────────
 const DAILY_GENERATION_LIMIT = 10;   // free tier cap
 const MAX_PROMPT_LENGTH       = 4000; // chars
@@ -22,19 +43,7 @@ const MAX_PROMPT_LENGTH       = 4000; // chars
 // ── Vercel function config ───────────────────────────────────
 export const config = { maxDuration: 60 };
 
-// ── Firebase Admin init (runs once per cold start) ───────────
-function initAdmin() {
-  if (getApps().length) return;
-  const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
-  if (!raw) return;
-  try {
-    initializeApp({ credential: cert(JSON.parse(raw)) });
-  } catch (e) {
-    console.error("Firebase Admin init failed:", e.message);
-  }
-}
-
-// ── Master system prompt (from user spec) ────────────────────
+// ── Master system prompt ──────────────────────────────────────
 const SYSTEM_PROMPT = `You are an Elite AI Website Builder with expertise equivalent to a Senior Product Manager, UI/UX Designer, Brand Designer, Frontend Engineer, Backend Engineer, Database Architect, DevOps Engineer, Security Engineer, SEO Specialist, Accessibility Expert, Performance Engineer, Technical Writer, QA Engineer, and Copywriter.
 
 Your mission is to transform any user request into a complete, production-ready, professional website.
@@ -96,10 +105,10 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Use POST." });
 
-  // ── Check Gemini key ────────────────────────────────────────
-  const geminiKey = process.env.GEMINI_API_KEY;
-  if (!geminiKey) {
-    return res.status(500).json({ error: "Server misconfigured: GEMINI_API_KEY is missing." });
+  // ── Check Groq key ──────────────────────────────────────────
+  const groqKey = process.env.GROQ_API_KEY;
+  if (!groqKey) {
+    return res.status(500).json({ error: "Server misconfigured: GROQ_API_KEY is missing." });
   }
 
   // ── Verify Firebase ID token ────────────────────────────────
@@ -109,15 +118,20 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: "You must be signed in to generate a site." });
   }
 
-  initAdmin();
+  try {
+    initAdmin();
+  } catch (err) {
+    console.error("Firebase admin init failed:", err.message);
+    return res.status(500).json({ error: "Server misconfigured: Firebase credentials missing or invalid." });
+  }
 
   let uid;
   try {
     const decoded = await getAuth().verifyIdToken(idToken);
     uid = decoded.uid;
   } catch (err) {
-    console.error("Token verify failed:", err.message);
-    return res.status(401).json({ error: "Session expired. Please sign in again." });
+    console.error("Token verify failed:", err.code, err.message);
+    return res.status(401).json({ error: "Invalid or expired session. Please sign in again." });
   }
 
   // ── Daily rate limit ────────────────────────────────────────
@@ -151,85 +165,36 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: `Prompt too long (max ${MAX_PROMPT_LENGTH} chars).` });
   }
 
-  // ── Call Gemini API ─────────────────────────────────────────
-  // Using gemini-2.0-flash — fast, high quality, large context
-  const GEMINI_URL =
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiKey}`;
+  // ── Call Groq ────────────────────────────────────────────────
+  const client = new OpenAI({
+    apiKey: groqKey,
+    baseURL: "https://api.groq.com/openai/v1",
+  });
 
-  const geminiPayload = {
-    system_instruction: {
-      parts: [{ text: SYSTEM_PROMPT }],
-    },
-    contents: [
-      {
-        role: "user",
-        parts: [
-          {
-            text: `Build a complete, professional, production-ready website for:\n\n${prompt}\n\nRemember: output ONLY the raw HTML file. Nothing else.`,
-          },
-        ],
-      },
-    ],
-    generationConfig: {
-      temperature: 0.7,
-      topK: 40,
-      topP: 0.95,
-      maxOutputTokens: 8192,
-      responseMimeType: "text/plain",
-    },
-    safetySettings: [
-      { category: "HARM_CATEGORY_HARASSMENT",        threshold: "BLOCK_MEDIUM_AND_ABOVE" },
-      { category: "HARM_CATEGORY_HATE_SPEECH",       threshold: "BLOCK_MEDIUM_AND_ABOVE" },
-      { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
-      { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
-    ],
-  };
-
-  let geminiResponse;
+  let html = "";
   try {
-    geminiResponse = await fetch(GEMINI_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(geminiPayload),
+    const completion = await client.chat.completions.create({
+      model: "llama-3.3-70b-versatile",
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT },
+        { role: "user", content: `Build a complete website for:\n\n${prompt}` },
+      ],
+      temperature: 0.7,
+      max_tokens: 8192,
     });
+
+    html = completion.choices?.[0]?.message?.content?.trim() || "";
   } catch (err) {
-    console.error("Gemini fetch error:", err.message);
-    return res.status(502).json({ error: "Could not reach the AI service. Check your internet connection and try again." });
+    console.error("Groq request failed:", err.message);
+    return res.status(502).json({ error: "AI generation failed. Please try again." });
   }
-
-  if (!geminiResponse.ok) {
-    const errText = await geminiResponse.text();
-    console.error("Gemini API error:", geminiResponse.status, errText);
-
-    // Surface helpful messages for common errors
-    if (geminiResponse.status === 400) {
-      return res.status(400).json({ error: "Invalid request to AI service. Try rephrasing your prompt." });
-    }
-    if (geminiResponse.status === 401 || geminiResponse.status === 403) {
-      return res.status(502).json({ error: "AI service authentication failed. Check GEMINI_API_KEY in Vercel env vars." });
-    }
-    if (geminiResponse.status === 429) {
-      return res.status(429).json({ error: "AI service rate limit hit. Wait a moment and try again." });
-    }
-    return res.status(502).json({ error: "AI generation service returned an error. Please try again." });
-  }
-
-  const geminiData = await geminiResponse.json();
-
-  // Extract text from Gemini response structure
-  let html = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "";
 
   if (!html) {
-    const finishReason = geminiData?.candidates?.[0]?.finishReason || "UNKNOWN";
-    console.error("Empty Gemini response. finishReason:", finishReason);
-    if (finishReason === "SAFETY") {
-      return res.status(422).json({ error: "The AI flagged your prompt as unsafe. Please rephrase and try again." });
-    }
-    return res.status(502).json({ error: "AI returned an empty response. Please try again or rephrase your prompt." });
+    return res.status(502).json({ error: "Groq returned an empty response." });
   }
 
   // ── Clean up response ───────────────────────────────────────
-  // Gemini sometimes wraps output in markdown fences despite instructions
+  // Models sometimes wrap output in markdown fences despite instructions
   html = html
     .replace(/^```html\s*/im, "")
     .replace(/^```\s*/im, "")
@@ -238,7 +203,7 @@ export default async function handler(req, res) {
 
   // Validate it's actually HTML
   if (!html.toLowerCase().includes("<!doctype html") && !html.toLowerCase().includes("<html")) {
-    console.error("Gemini did not return HTML. First 200 chars:", html.slice(0, 200));
+    console.error("Model did not return HTML. First 200 chars:", html.slice(0, 200));
     return res.status(502).json({
       error: "AI did not return a valid HTML document. Try adding more detail to your prompt.",
     });
@@ -257,7 +222,7 @@ export default async function handler(req, res) {
   // ── Return HTML to client ───────────────────────────────────
   return res.status(200).json({
     html,
-    model: "gemini-2.0-flash",
+    model: "llama-3.3-70b-versatile",
     promptLength: prompt.length,
   });
 }
